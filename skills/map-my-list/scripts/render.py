@@ -57,8 +57,10 @@ def viewport(points):
     lats = [y for _, (x, y) in unwrapped]
     mid = (max(lats) + min(lats)) / 2
     aspect = max(0.1, math.cos(math.radians(mid)))
-    scale = min((W - 124) / max((east - west) * aspect, 0.02),
-                (H - 100) / max(max(lats) - min(lats), 0.02))
+    # Fit walkable clusters while retaining a readable grid for a single point.
+    min_span = 0.002
+    scale = min((W - 124) / max((east - west) * aspect, min_span),
+                (H - 100) / max(max(lats) - min(lats), min_span))
     sx = max(scale * aspect, (W - 124) / 360)
     cx = (west + east) / 2
     return unwrapped, cx, mid, sx, scale

@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[2.3415715,48.8867054]},"properties":{"timestamp":1714550400,"latitude":"48.8867054","longitude":"2.3415715","tracker_id":"sample-device"}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[13.3777034,52.5162699]},"properties":{"timestamp":1714636800,"latitude":"52.5162699","longitude":"13.3777034","tracker_id":"sample-device"}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[19.9361073,50.0547467]},"properties":{"timestamp":1714723200,"latitude":"50.0547467","longitude":"19.9361073","tracker_id":"sample-device"}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[21.0152788,52.2479012]},"properties":{"timestamp":1714809600,"latitude":"52.2479012","longitude":"21.0152788","tracker_id":"sample-device"}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[-122.6816396,45.5233346]},"properties":{"timestamp":1714896000,"latitude":"45.5233346","longitude":"-122.6816396","tracker_id":"sample-device"}}
+  ]
+}
