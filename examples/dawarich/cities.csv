@@ -1,0 +1,6 @@
+file_id,country,region,city,status
+stop_1,France,Île-de-France,Paris,matched
+stop_2,Germany,,Berlin,matched
+stop_3,Poland,Lesser Poland Voivodeship,Kraków,matched
+stop_4,Poland,Masovian Voivodeship,Warsaw,matched
+stop_5,United States,Oregon,Portland,matched

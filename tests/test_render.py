@@ -1,4 +1,7 @@
+import html
+import itertools
 import json
+import math
 import re
 import subprocess
 import sys
@@ -52,6 +55,24 @@ class RenderTest(unittest.TestCase):
         self.assertNotIn("chibigeo.com", html)
         self.assertIn("openstreetmap.org/copyright", html)
         self.assertEqual(geo["features"][0]["properties"]["label"], label)
+
+    def test_berlin_pins_and_recipient_link(self):
+        venues = json.loads((ROOT / "examples/event/berlin.json").read_text(encoding="utf-8"))
+        page, geo = self.run_script(venues)
+        self.assertEqual(len(geo["features"]), 5)
+        self.assertTrue(all(f["geometry"]["type"] == "Point" for f in geo["features"]))
+        pins = [tuple(map(float, xy)) for xy in re.findall(
+            r'translate\(([\d.]+) ([\d.]+)\)', page)]
+        self.assertEqual(len(pins), 5)
+        for a, b in itertools.combinations(pins, 2):
+            self.assertGreater(math.dist(a, b), 46)  # Each enlarged pin has a radius of 23.
+        self.assertIn('name="referrer" content="no-referrer"', page)
+        link = re.search(r'class="make" href="([^"]+)"', page)
+        self.assertIsNotNone(link)
+        self.assertEqual(html.unescape(link.group(1)),
+                         "https://chibigeo.com/agents/?utm_source=shared_map&utm_medium=referral"
+                         "&utm_campaign=geo_agents_referral_2701&utm_content=make_yours")
+        self.assertEqual(geo["attribution"], "© OpenStreetMap contributors")
 
     def test_no_confirmed_matches(self):
         html, geo = self.run_script([{"label": "Unknown", "status": "not_found"}])

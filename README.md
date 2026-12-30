@@ -14,6 +14,11 @@ Open `my-map/index.html` in a browser. Select a place in the table to bring its 
 
 The HTML works on its own with no requests on load. The map shows approximate coastlines and borders at wide scales and a coordinate grid for close-ups. It has no street tiles or routing. Add `--no-share-link` to omit the optional link to the ChibiGeo template. The renderer creates a new directory and refuses to overwrite an existing one.
 
+## Two examples to adapt
+
+- [Five stops from Dawarich](examples/dawarich/README.md) — select five points locally, strip device and time fields, then group them by city. [Try the GPS demo](https://chibigeo.com/agents/?demo=photos&utm_source=github&utm_medium=organic&utm_campaign=geo_agents_organic_2701&utm_content=map_readme#demo).
+- [A volunteer meetup in Berlin](examples/event/README.md) — make an offline venue map, then adapt a README snippet for your own event. [Try the event demo](https://chibigeo.com/agents/?demo=event&utm_source=github&utm_medium=organic&utm_campaign=geo_agents_organic_2701&utm_content=map_readme#demo).
+
 ## Connect your agent
 
 Find [ChibiGeo in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.chibigeo%2Fgeo-mcp/versions/latest) under `com.chibigeo/geo-mcp`. See [server discovery](registry/README.md) for directory metadata.
