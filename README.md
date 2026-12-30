@@ -16,6 +16,8 @@ The HTML works on its own with no requests on load. The map shows approximate co
 
 ## Connect your agent
 
+Find [ChibiGeo in the official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.chibigeo%2Fgeo-mcp/versions/latest) under `com.chibigeo/geo-mcp`. See [server discovery](registry/README.md) for directory metadata.
+
 1. For live lookups, get a [free ChibiGeo key](https://app.chibigeo.com/users/register) and follow the [Geo MCP setup for Codex, Claude Code or Cursor](https://chibigeo.com/docs/mcp/geo-mcp/). Use your client's environment or secret settings. Keep the key out of prompts and files you share.
 2. Install a skill with the [skills CLI](https://skills.sh/docs/cli). Review the files first and select the intended client and scope. Installing a skill does not configure MCP.
 
