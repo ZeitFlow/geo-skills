@@ -1,0 +1,4 @@
+interface:
+  display_name: "Organize Photos"
+  short_description: "Group GPS-tagged photos by city without moving files"
+  default_prompt: "Use $organize-photos to draft a city index of my GPS-tagged photos."

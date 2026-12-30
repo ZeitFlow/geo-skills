@@ -1,0 +1,4 @@
+interface:
+  display_name: "Geocode CSV"
+  short_description: "Add coordinates and match status to a copy of a CSV"
+  default_prompt: "Use $geocode-csv to enrich this CSV with coordinates and flag ambiguous rows."

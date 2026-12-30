@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify Places"
+  short_description: "Check venue names for ambiguous or conflicting locations"
+  default_prompt: "Use $verify-places to check whether these venues are in the same city."

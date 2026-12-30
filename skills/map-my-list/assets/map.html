@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>My places · Field map</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6ef;color:#143a33;font:1rem/1.45 system-ui,sans-serif}
+main{width:min(94%,900px);margin:2rem auto}
+header,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1em}
+h1{font:normal clamp(2.4rem,7vw,4.2rem)/1 Georgia,serif;letter-spacing:-.05em;margin:0}
+header{margin-bottom:1.2rem}
+header span,caption,td:first-child,td:last-child{font: .85rem/1.45 ui-monospace,monospace}
+svg,.empty{width:100%;display:block;background:#d9ebe7;border:1px solid #78a89e;border-radius:12px}
+.empty{padding:1.5rem}
+.land{fill:#fffdf4;stroke:#8da39b}
+.borders{fill:none;stroke:#968e77;stroke-dasharray:6 3}
+.grid{stroke:#38675f;opacity:.22;stroke-dasharray:3 4}
+text{font:13px monospace;fill:#335950}
+g{cursor:pointer}
+g text{fill:white;text-anchor:middle;font:bold 17px system-ui}
+circle{fill:#174d46;stroke:white;stroke-width:3}
+g.active circle{fill:#b63716}
+g.active circle,g:hover circle{r:23px}
+p{margin:.65rem 0;font-size:.92rem}
+table{width:100%;border-collapse:collapse;text-align:left}
+caption{text-align:left;margin:1.8rem 0 .45rem}
+thead{background:#e8e9de;font-size:.85rem}
+th,td{padding:.75rem .6rem;border-bottom:1px solid #c9cfc5;overflow-wrap:anywhere}
+button{color:#15483f;font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;background:none;border:0;text-align:left;padding:.35rem 0}
+button:hover,a:hover{color:#ac3213}
+tr:has([aria-pressed=true]){background:#ffe5cb}
+footer{margin-top:1.4rem;font-size:.85rem}
+a{color:inherit}
+.make{font-weight:bold}
+@media(max-width:600px){
+ body{font-size:.92rem}
+ main{margin:1rem auto}
+ th,td{padding:.6rem .24rem}
+ td:last-child{max-width:12ch;font-size:.72rem}
+ tr>:nth-child(3){width:5.25rem;overflow-wrap:normal}
+ td:first-child{width:3ch}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>My places</h1><span>$count of $total mapped</span></header>
+$chart
+<p aria-live="polite" id="detail">North is up. Select a mapped place or a pin to highlight it. Local views use a coordinate grid.</p>
+<table>
+<caption>Place index · WGS 84</caption>
+<thead><tr><th scope="col">#</th><th scope="col">Place</th><th scope="col">Status</th><th scope="col">Latitude, longitude</th></tr></thead>
+<tbody>$rows</tbody>
+</table>
+<footer><span><a href="$osm">$credit</a> · Overview data by Natural Earth</span>$share</footer>
+</main>
+<script>
+const detail = document.getElementById('detail');
+let previous;
+for (const button of document.querySelectorAll('button[data-pin]')) {
+  const pin = document.getElementById('pin-' + button.dataset.pin);
+  const select = () => {
+    if (previous) {
+      previous.button.setAttribute('aria-pressed', 'false');
+      previous.pin.classList.remove('active');
+    }
+    button.setAttribute('aria-pressed', 'true');
+    pin.classList.add('active');
+    pin.parentNode.appendChild(pin);
+    detail.textContent = button.dataset.pin + ' · ' + button.textContent;
+    previous = {button, pin};
+  };
+  button.addEventListener('click', () => {
+    select();
+    if (pin.getBoundingClientRect().top < 0) pin.ownerSVGElement.scrollIntoView({block:'center'});
+  });
+  pin.addEventListener('click', select);
+}
+</script>
+</body>
+</html>

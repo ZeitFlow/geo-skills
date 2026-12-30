@@ -1,0 +1,6 @@
+[
+  {"label": "Montmartre, Paris, France", "status": "matched", "latitude": 48.8867054, "longitude": 2.3415715},
+  {"label": "Brandenburg Gate, Berlin, Germany", "status": "matched", "latitude": 52.5162699, "longitude": 13.3777034},
+  {"label": "Wawel Hill, Kraków, Poland", "status": "matched", "latitude": 50.0547467, "longitude": 19.9361073},
+  {"label": "Portland", "status": "ambiguous"}
+]

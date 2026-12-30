@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.chibigeo/geo-mcp",
+  "title": "ChibiGeo",
+  "description": "Look up addresses, named places and GPS coordinates with Photon and OpenStreetMap.",
+  "version": "0.1.0",
+  "websiteUrl": "https://chibigeo.com/agents/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.chibigeo.com/mcp",
+      "headers": [
+        {
+          "name": "X-Api-Key",
+          "description": "A dedicated ChibiGeo API key from https://app.chibigeo.com/",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

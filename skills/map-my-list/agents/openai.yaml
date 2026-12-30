@@ -1,0 +1,4 @@
+interface:
+  display_name: "Map My List"
+  short_description: "Turn place names into an offline map and GeoJSON"
+  default_prompt: "Use $map-my-list to map these places and flag uncertain matches."
