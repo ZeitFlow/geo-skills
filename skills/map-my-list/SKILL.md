@@ -1,6 +1,7 @@
 ---
 name: map-my-list
 description: Turn place names, addresses or travel notes into a local HTML point map and GeoJSON using ChibiGeo Geo MCP. Use for a map of known places, including lists with ambiguous names. Route planning and nearby recommendations are outside this skill.
+license: MIT
 ---
 
 # Map my list

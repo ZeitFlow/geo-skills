@@ -1,6 +1,7 @@
 ---
 name: organize-photos
 description: Build a local city or country index for geotagged photos or a GPS metadata CSV using ChibiGeo reverse geocoding. Use for geographic photo organization while leaving original files untouched.
+license: MIT
 ---
 
 # Organize photos by location

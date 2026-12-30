@@ -1,6 +1,7 @@
 ---
 name: verify-places
 description: Check named venues, landmarks and addresses against ChibiGeo Geo MCP for mismatches, same-name cities and ambiguous itinerary entries. Use when a user wants to verify where a place is. This cannot confirm opening hours, events or ticket availability.
+license: MIT
 ---
 
 # Verify places

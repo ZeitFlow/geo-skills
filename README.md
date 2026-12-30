@@ -40,7 +40,9 @@ ChibiGeo Geo MCP provides two read-only tools. `search_places` sends a place que
 
 Each live lookup uses one request. The [Hobby plan](https://chibigeo.com/#pricing) includes 2,500 shared requests per day and a sustained geocoding rate of one per second per key. A missing match is a valid result. Confirm ambiguous places before relying on them.
 
-## Data and checks
+## License, data and checks
+
+The skills, code and documentation are available under the [MIT License](LICENSE). Third-party map data retains its own terms. Keep the OpenStreetMap attribution on maps and derived data.
 
 Example locations and geocoding results are [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The bundled overview uses [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) public domain [land](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson) and [boundary lines](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_admin_0_boundary_lines_land.geojson) at 1:110m. The assets keep only geometry rounded to four decimal places.
 

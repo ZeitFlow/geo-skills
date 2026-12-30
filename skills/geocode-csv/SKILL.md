@@ -1,6 +1,7 @@
 ---
 name: geocode-csv
 description: Enrich a copy of an address or place-name CSV with latitude, longitude and per-row match status via ChibiGeo Geo MCP. Use for forward geocoding, including repeated addresses and incomplete rows.
+license: MIT
 ---
 
 # Geocode a CSV
